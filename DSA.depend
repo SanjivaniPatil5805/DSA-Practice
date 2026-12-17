@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1797260901 source:c:\codeblockpractice\dsa\dsa\main.c
+	<stdio.h>
+	<stdlib.h>
+
