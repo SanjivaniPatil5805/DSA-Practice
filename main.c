@@ -39,12 +39,26 @@ int thirdSmallest(int intArr[], int n);
 int anySmallest(int intArr[], int n, int position);
 
 int removeDuplicateElements(int intArr[], int n);
+int removeDuplicateElementsSortedArray(int intArr[], int n);
+
+int intersection(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]);
+int merge1(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]);
+int merge2RemoveDuplicates(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]);
+int merge3RemoveDuplicateSort(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]);
+int merge4RemoveDuplicateLogic(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]);
+int difference(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]);
+void frequency(int intArr[], int n);
+int getCountOfValue(int intArr[], int n, int value);
+void frequencyAscending(int intArr[], int n);
+void frequencyDescending(int intArr[], int n);
 
 
 int main(){
 
     int intArr[100], *indexArr;
     int choice, n = 0 , pos, value, index, size;
+    int intArr1[100], intArr2[100], intArr3[100];
+    int n1, n2, n3, count;
 
     while(1){
 
@@ -89,6 +103,23 @@ int main(){
             printf("\n29. Find any Smallest element");
 
             printf("\n30. Remove duplicate elements from array");
+            printf("\n31. Remove duplicate elements from sorted array");
+
+            printf("\n\n---------IntersectionUnion----------");
+            printf("\n32. Intersection of two arrays");
+            printf("\n33. Merge two Arrays");
+            printf("\n34. Merge two arrays and remove duplicates.");
+            printf("\n35. Merge two arrays , remove duplicates and give sorted array.");
+            printf("\n36. Merge two arrays, remove duplicates with logic");
+
+            printf("\n37. Difference of two arrays :  Array1 - Array2");
+            printf("\n38. Difference of two arrays :  Array2 - Array1");
+
+            printf("\n39. Frequency of elements in an array");
+            printf("\n40. Frequency of elements in an array in Ascending Order");
+            printf("\n41. Frequency of elements in an array in Descending Order");
+            printf("\n42. Frequency of particular element");
+            printf("\n43. Exit");
 
 
             printf("\n--------------------------------");
@@ -293,6 +324,172 @@ int main(){
                 printf("\nRemoving duplicate elements successful.");
                 break;
 
+            case 31 :
+                n = removeDuplicateElementsSortedArray(intArr,n);
+                printf("\nRemoving duplicate elements successful.");
+                break;
+
+            case 32 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = intersection(intArr1, n1, intArr2, n2, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 1 ^ Array 2 : ");
+                displayArray(intArr3,n3);
+                break;
+
+            case 33 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = merge1(intArr1, n1, intArr2, n2, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 1 U Array 2 : ");
+                displayArray(intArr3,n3);
+                break;
+
+            case 34 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = merge2RemoveDuplicates(intArr1, n1, intArr2, n2, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 1 U Array 2 : ");
+                displayArray(intArr3,n3);
+                break;
+
+            case 35 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = merge3RemoveDuplicateSort(intArr1, n1, intArr2, n2, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 1 U Array 2 : ");
+                displayArray(intArr3,n3);
+                break;
+
+            case 36 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = merge4RemoveDuplicateLogic(intArr1, n1, intArr2, n2, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 1 U Array 2 : ");
+                displayArray(intArr3,n3);
+                break;
+
+            case 37 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = difference(intArr1, n1, intArr2, n2, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 1 - Array 2 : ");
+                displayArray(intArr3,n3);
+                break;
+
+            case 38 :
+                printf("\nHow elements you want in array 1 :");
+                scanf("%d",&n1);
+                acceptArray(intArr1,n1);
+                printf("\nArray1 accepted..!");
+                printf("\nHow elements you want in array 2 :");
+                scanf("%d",&n2);
+                acceptArray(intArr2,n2);
+                printf("\nArray1 accepted..!");
+                n3 = difference(intArr2, n2, intArr1, n1, intArr3);
+                printf("\nArray 1 : ");
+                displayArray(intArr1,n1);
+                printf("\nArray 2 : ");
+                displayArray(intArr2, n2);
+                printf("\nArray3 : Array 2 - Array 1 : ");
+                displayArray(intArr3,n3);
+
+            case 39 :
+                printf("\nHow elements you want in array :");
+                scanf("%d",&n);
+                acceptArray(intArr, n);
+                frequency(intArr,n);
+                break;
+
+            case 40 :
+                printf("\nHow elements you want in array :");
+                scanf("%d",&n);
+                acceptArray(intArr, n);
+                frequencyAscending(intArr,n);
+                break;
+
+            case 41 :
+                printf("\nHow elements you want in array :");
+                scanf("%d",&n);
+                acceptArray(intArr, n);
+                frequencyDescending(intArr,n);
+                break;
+
+            case 42 :
+                printf("\nHow elements you want in array :");
+                scanf("%d",&n);
+                acceptArray(intArr, n);
+                printf("\nEnter element you want to know thats frequency : ");
+                scanf("%d", &value);
+                count = getCountOfValue(intArr, n, value);
+                printf("\n%d elements comes in array %d times",value,count);
+                break;
+
+            case 43 :
+                exit(0);
+
+            default :
+                printf("\nPlease Enter valid choice");
 
             }
 
@@ -715,11 +912,15 @@ int anySmallest(int intArr[], int n, int pos){
 
 int removeDuplicateElements(int intArr[], int n){
 
-     for(int i = 0; i < n; i++){
+     for(int i = 0; i < n -1; i++){
 
-        if(intArr[i] == intArr[i+1]){
-            intArr[i] = intArr[i+1];
-            n = n - 1;
+        for(int j = i+1; j < n;    ){
+
+            if(intArr[i] == intArr[j])
+                    n = deleteElementAtPosition(intArr,n,j+1);
+            else
+                    j++;
+
         }
 
      }
@@ -727,5 +928,272 @@ int removeDuplicateElements(int intArr[], int n){
      return n;
 
 }
+
+int removeDuplicateElementsSortedArray(int intArr[], int n){
+
+    insertionSort(intArr, n);
+
+     for(int i = 0; i < n - 1; i++){
+
+            int count = 0;
+
+        for(int j = i + 1; j < n;   ){
+
+            if(intArr[i] == intArr[j]){
+
+               j++;
+               count++;
+
+            } else if(count == 0)
+
+                  break;
+
+            else {
+
+                for(int k = i+1; j < n; j++, k++)
+                    intArr[k] = intArr[j];
+
+                n -= count;
+
+            }
+
+        }
+
+     }
+
+     return n;
+
+}
+
+int intersection(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]){
+
+     int n3 = 0;
+     for(int i = 0; i < n1; i++){
+
+        if(linearSearchTechnique1(intArr2,n2,intArr1[i]) != -1 && linearSearchTechnique1(intArr3, n3, intArr1[i]) == -1)
+            intArr3[n3++] = intArr1[i];
+
+     }
+
+     return n3;
+
+}
+
+int merge1(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]){
+
+     int n3 = 0;
+
+     for(int  i = 0; i < n1; i++)
+        intArr3[n3++] = intArr1[i];
+
+     for(int i = 0; i < n2; i++)
+        intArr3[n3++] = intArr2[i];
+
+     return n3;
+
+}
+
+int merge2RemoveDuplicates(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]){
+
+    int n3 = merge1(intArr1 ,n1 ,intArr2 ,n2 ,intArr3);
+    n3 = removeDuplicateElements(intArr3, n3);
+
+    return n3;
+
+}
+
+int merge3RemoveDuplicateSort(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]){
+
+    int n3 = merge2RemoveDuplicates(intArr1, n1, intArr2 , n2, intArr3);
+    insertionSort(intArr3, n3);
+    return n3;
+
+}
+
+int merge4RemoveDuplicateLogic(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]){
+
+     int n3 = 0;
+     for(int i = 0 ; i < n1; i++){
+
+        if(linearSearchTechnique1(intArr3, n3, intArr1[i]) == -1)
+            intArr3[n3++] = intArr1[i];
+
+     }
+
+     for(int i = 0 ; i < n2; i++){
+
+        if(linearSearchTechnique1(intArr3, n3, intArr2[i]) == -1)
+            intArr3[n3++] = intArr2[i];
+
+     }
+     return n3;
+
+}
+
+int difference(int intArr1[], int n1, int intArr2[], int n2, int intArr3[]){
+
+    int intArr11[n1], intArr22[n2];
+
+    for(int i = 0; i < n1; i++)
+        intArr11[i] = intArr1[i];
+
+    for(int i = 0; i < n2; i++)
+        intArr22[i] = intArr2[i];
+
+    for(int i = 0; i < n1;  ){
+
+         int index1 = i;
+         int index2 = linearSearchTechnique1(intArr22, n2, intArr11[i]);
+
+         if(index2 != -1){
+
+            n1 = deleteElementAtPosition(intArr11, n1, i+1);
+            n2 = deleteElementAtPosition(intArr22, n2, index2+1);
+
+         } else {
+
+            i++;
+
+        }
+
+    }
+
+    for(int i = 0; i < n1; i++)
+        intArr3[i] = intArr11[i];
+
+    return n1;
+
+}
+
+void frequency(int intArr[], int n){
+
+     int freqValue[n], freqCount[n], k = 0;
+
+     for(int i = 0; i < n; i++){
+
+        int value = intArr[i];
+
+        if(linearSearchTechnique1(freqValue, k, value) == -1){
+
+            int count = getCountOfValue(intArr, n, value);
+            freqValue[k] = intArr[i];
+            freqCount[k] = count;
+            k++;
+
+        }
+
+     }
+
+     printf("\nFrequency\n");
+     for(int i = 0; i < k; i++)
+        printf("%d - %d\n", freqValue[i], freqCount[i]);
+
+}
+
+int getCountOfValue(int intArr[], int n, int value){
+
+    int count = 0;
+
+    for(int i = 0; i < n; i++){
+
+        if(intArr[i] == value)
+            count++;
+
+    }
+
+    return count;
+
+}
+
+void frequencyAscending(int intArr[], int n){
+
+     int freqValue[n], freqCount[n], k = 0;
+
+     for(int i = 0; i < n; i++){
+
+        int value = intArr[i];
+
+        if(linearSearchTechnique1(freqValue, k, value) == -1){
+
+            int count = getCountOfValue(intArr, n, value);
+            freqValue[k] = intArr[i];
+            freqCount[k] = count;
+            k++;
+
+        }
+
+     }
+
+     for(int i = 0; i < k-1; i++){
+
+        for(int j = i + 1; j < k; j++){
+
+            if(freqCount[i] > freqCount[j]){
+
+                int temp = freqCount[i];
+                freqCount[i] = freqCount[j];
+                freqCount[j] = temp;
+
+                temp = freqValue[i];
+                freqValue[i] = freqValue[j];
+                freqValue[j] = temp;
+
+            }
+
+        }
+
+     }
+
+     printf("\nFrequency Ascending\n");
+     for(int i = 0; i < k; i++)
+        printf("%d - %d\n", freqValue[i], freqCount[i]);
+
+}
+
+void frequencyDescending(int intArr[], int n){
+
+     int freqValue[n], freqCount[n], k = 0;
+
+     for(int i = 0; i < n; i++){
+
+        int value = intArr[i];
+
+        if(linearSearchTechnique1(freqValue, k, value) == -1){
+
+            int count = getCountOfValue(intArr, n, value);
+            freqValue[k] = intArr[i];
+            freqCount[k] = count;
+            k++;
+
+        }
+
+     }
+
+     for(int i = 0; i < k - 1; i++){
+
+        for(int j = i + 1; j < k; j++){
+
+            if(freqCount[i] < freqCount[j]){
+
+                int temp = freqCount[i];
+                freqCount[i] = freqCount[j];
+                freqCount[j] = temp;
+
+                temp = freqValue[i];
+                freqValue[i] = freqValue[j];
+                freqValue[j] = temp;
+
+            }
+
+        }
+
+     }
+
+     printf("\nFrequency Descending\n");
+     for(int i = 0; i < k; i++)
+        printf("%d - %d\n", freqValue[i], freqCount[i]);
+
+}
+
 
 
